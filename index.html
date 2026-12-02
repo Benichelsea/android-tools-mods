@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download - Android Tools & Mods</title>
+<meta name="description" content="Direct download link for Android APK. No surveys, no passwords, fast server.">
+<script async src="https://cdn.adsterra.com/ads.js"></script>
+<script>
+window.adsterra = window.adsterra || [];
+adsterra.push({zone: ZONE_DIRECT_LINK, type: 'directlink'});
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f3f4f6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.1);padding:40px;max-width:400px;width:100%;text-align:center}
+.icon{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#1d4ed8);margin:0 auto 24px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,99,235,.3)}
+.icon svg{width:40px;height:40px;color:#fff}
+h1{font-size:1.5rem;color:#1a1a2e;margin-bottom:8px}
+.subtitle{color:#6b7280;margin-bottom:30px;font-size:.95rem}
+.info{background:#f9fafb;border-radius:12px;padding:20px;margin-bottom:24px;text-align:left}
+.info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e5e7eb;font-size:.9rem}
+.info-row:last-child{border:none}
+.info-label{color:#6b7280}
+.info-value{font-weight:600;color:#1a1a2e}
+.btn{display:block;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;padding:18px;border-radius:10px;font-weight:700;font-size:1.1rem;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 14px rgba(37,99,235,.4)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.5)}
+.note{margin-top:16px;font-size:.8rem;color:#9ca3af}
+.steps{margin-top:30px;padding:20px;background:#fef3c7;border-radius:12px;text-align:left}
+.steps h3{font-size:.9rem;color:#92400e;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.steps ol{padding-left:20px;color:#78350f;font-size:.85rem;line-height:1.8}
+.steps li{margin-bottom:4px}
+.footer{margin-top:30px;font-size:.75rem;color:#9ca3af}
+.footer a{color:#2563eb}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="icon">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+</div>
+<h1 id="app-name">Preparing Download...</h1>
+<p class="subtitle" id="app-desc">Secure direct link generator</p>
+
+<div class="info">
+<div class="info-row"><span class="info-label">File Size</span><span class="info-value" id="file-size">-- MB</span></div>
+<div class="info-row"><span class="info-label">Version</span><span class="info-value" id="app-version">--</span></div>
+<div class="info-row"><span class="info-label">Android</span><span class="info-value" id="android-req">5.0+</span></div>
+<div class="info-row"><span class="info-label">MOD Features</span><span class="info-value" id="mod-features">Unlocked</span></div>
+</div>
+
+<a href="#" id="download-btn" class="btn">⬇ START DOWNLOAD</a>
+<p class="note">No password • No survey • Direct server • VirusTotal scanned</p>
+
+<div class="steps">
+<h3>📋 How to Install</h3>
+<ol>
+<li>Click "START DOWNLOAD" above</li>
+<li>Open the APK file from notifications or Files app</li>
+<li>If blocked: Settings → Security → Allow "Unknown Sources"</li>
+<li>Tap Install → Open → Enjoy!</li>
+</ol>
+</div>
+
+<div class="footer">
+<p>© <script>document.write(new Date().getFullYear())</script> Android Tools & Mods | <a href="/p/privacy-policy.html">Privacy</a> | <a href="/p/dmca.html">DMCA</a></p>
+</div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const config = {
+  name: params.get('name') || 'Android App',
+  size: params.get('size') || '--',
+  version: params.get('version') || '--',
+  android: params.get('android') || '5.0+',
+  mod: params.get('mod') || 'Unlocked',
+  url: params.get('url') || '#'
+};
+
+document.getElementById('app-name').textContent = config.name;
+document.getElementById('app-desc').textContent = `Version ${config.version} • ${config.size} MB`;
+document.getElementById('file-size').textContent = config.size + ' MB';
+document.getElementById('app-version').textContent = config.version;
+document.getElementById('android-req').textContent = config.android;
+document.getElementById('mod-features').textContent = config.mod;
+
+const btn = document.getElementById('download-btn');
+btn.href = config.url;
+btn.addEventListener('click', function(e) {
+  if(config.url === '#') {
+    e.preventDefault();
+    alert('Direct link not configured. Contact admin.');
+  }
+  if(window.adsterra) {
+    adsterra.push({zone: ZONE_DIRECT_LINK, type: 'directlink'});
+  }
+});
+</script>
+</body>
+</html>
