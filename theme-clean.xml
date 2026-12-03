@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title><data:blog.pageTitle/></title>
+<b:include data='blog' name='all-head-content'/>
+</head>
+<body>
+<header>
+<h1><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></h1>
+</header>
+<main>
+<b:section id='main' showaddelement='yes'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'>
+<b:includable id='main' var='top'>
+<b:loop values='data:posts' var='post'>
+<article>
+<h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+<div><data:post.body/></div>
+</article>
+</b:loop>
+</b:includable>
+</b:widget>
+</b:section>
+</main>
+<footer><p>&#169; <data:blog.title/></p></footer>
+</body>
+</html>
