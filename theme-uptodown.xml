@@ -7,7 +7,7 @@
 <title><data:blog.pageTitle/></title>
 <b:include data='blog' name='all-head-content'/>
 <b:skin><![CDATA[
-/* ===== RESET & BASE ===== */
+/* ===== RESET &amp; BASE ===== */
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Helvetica Neue',Arial,sans-serif;background:#f0f4f5;color:#1f4e5a;line-height:1.5;font-size:14px}
 a{text-decoration:none;color:inherit}
@@ -129,8 +129,8 @@ ul{list-style:none}
 </form>
 </div>
 <div class='header-actions'>
-<button aria-label='Menu' class='icon-btn' onclick='document.getElementById("nav-main").classList.toggle("open")'>
-<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 12h18M3 6h18M3 18h18"/></svg>
+<button aria-label='Menu' class='icon-btn' onclick='document.getElementById(&quot;nav-main&quot;).classList.toggle(&quot;open&quot;)'>
+<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 12h18M3 6h18M3 18h18'/></svg>
 </button>
 </div>
 </div>
@@ -154,64 +154,58 @@ ul{list-style:none}
 <div class='main-wrap'>
 
 <!-- HOMEPAGE GRID VIEW -->
-<b:if cond='data:blog.pageType == "index"'>
+<b:section class='main-content' id='main' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+<b:includable id='main' var='top'>
 
-<!-- Featured Banner -->
+<b:if cond='data:blog.pageType == &quot;index&quot;'>
+<!-- ===== HOMEPAGE GRID VIEW ===== -->
 <div class='featured-banner'>
-<img alt='Featured' src='https://play-lh.googleusercontent.com/w0s3u7A76ZzHkCk3t_qlujBmmbABj3pFgGvdWQ8EJ1y6xZ0V7J1KlJ8g1J1KlJ8=s180'/>
 <div class='featured-info'>
-<h2>🔥 Top Picks This Week</h2>
+<h2>&#128293; Top Picks This Week</h2>
 <p>Hand-picked Android mods and tools updated daily</p>
 <span class='featured-tag'>Updated Today</span>
 </div>
 </div>
 
-<!-- Section Title -->
 <h2 class='section-title'>Latest Apps &amp; Mods</h2>
 
-<!-- App Grid -->
 <div class='app-grid'>
-<b:section id='homepage-posts' showaddelement='no'>
-<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
-<b:includable id='main' var='top'>
 <b:loop values='data:posts' var='post'>
 <article class='app-card'>
 <a expr:href='data:post.url'>
 <b:if cond='data:post.firstImageUrl'>
 <img class='app-icon' expr:alt='data:post.title' expr:src='data:post.firstImageUrl'/>
 <b:else/>
-<div class='app-icon' style='background:linear-gradient(135deg,#00aad5,#007fa3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px'>
-<svg width='32' height='32' viewBox='0 0 24 24' fill='currentColor'><path d='M17,1.01L7,1C5.9,1 5,1.9 5,3v18c0,1.1 0.9,2 2,2h10c1.1,0 2,-0.9 2,-2V3C19,1.9 18.1,1.01 17,1.01z M17,19H7V5h10V19z'/></svg>
+<div class='app-icon' style='background:linear-gradient(135deg,#00aad5,#007fa3);display:flex;align-items:center;justify-content:center'>
+<svg width='28' height='28' viewBox='0 0 24 24' fill='#fff'><path d='M17,1.01L7,1C5.9,1 5,1.9 5,3v18c0,1.1 0.9,2 2,2h10c1.1,0 2,-0.9 2,-2V3C19,1.9 18.1,1.01 17,1.01z M17,19H7V5h10V19z'/></svg>
 </div>
 </b:if>
 <div class='app-name'><data:post.title/></div>
 <div class='app-category'>
 <b:if cond='data:post.labels'>
-<b:loop values='data:post.labels' var='label'><data:label.name/><b:if cond='data:label.isLast != "true"'>,</b:if></b:loop>
+<b:loop values='data:post.labels' var='label'><data:label.name/><b:if cond='data:label.isLast != &quot;true&quot;'>, </b:if></b:loop>
 <b:else/>App
 </b:if>
 </div>
 </a>
 </article>
 </b:loop>
-</b:includable>
-</b:widget>
-</b:section>
 </div>
 
-<!-- Homepage Ad -->
 <div class='ad-slot'>
 <div class='ad-label'>Advertisement</div>
-<script>adsterra.push({zone: ZONE_NATIVE_HOME, type: 'native'});</script>
+<div id='ad-native-home'></div>
 </div>
 
+<div class='pagination'>
+<b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Newer</a></b:if>
+<b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Older &#8594;</a></b:if>
+</div>
 </b:if>
 
-<!-- SINGLE POST VIEW -->
-<b:if cond='data:blog.pageType == "item"'>
-<b:section id='single-post' showaddelement='no'>
-<b:widget id='Blog2' locked='true' title='Blog Posts' type='Blog' version='2'>
-<b:includable id='main' var='top'>
+<b:if cond='data:blog.pageType == &quot;item&quot;'>
+<!-- ===== SINGLE POST VIEW ===== -->
 <b:loop values='data:posts' var='post'>
 <div class='layout-split'>
 <div class='post-full'>
@@ -234,33 +228,29 @@ ul{list-style:none}
 <div class='post-body'>
 <data:post.body/>
 
-<!-- Ad after content -->
 <div class='ad-slot'>
 <div class='ad-label'>Sponsored</div>
-<script>adsterra.push({zone: ZONE_NATIVE_POST1, type: 'native'});</script>
+<div id='ad-native-post1'></div>
 </div>
 
-<!-- Download Box -->
 <div class='download-section'>
-<button class='btn-download' onclick='window.open("","_blank")'>⬇ Download APK</button>
-<div class='download-note'>Free • No password • VirusTotal scanned • Direct link</div>
+<a class='btn-download' expr:href='data:post.url' target='_blank' rel='noopener'>&#11015; Download APK</a>
+<div class='download-note'>Free &#8226; No password &#8226; VirusTotal scanned &#8226; Direct link</div>
 </div>
 
-<!-- Ad before comments -->
 <div class='ad-slot'>
 <div class='ad-label'>Sponsored</div>
-<script>adsterra.push({zone: ZONE_NATIVE_POST2, type: 'native'});</script>
+<div id='ad-native-post2'></div>
 </div>
 
-<!-- FAQ -->
-<h2>❓ Frequently Asked Questions</h2>
+<h2>&#10067; Frequently Asked Questions</h2>
 <div style='background:#f0f9ff;border-left:3px solid #00aad5;padding:14px 16px;border-radius:0 8px 8px 0;margin:16px 0'>
 <strong>Is this APK safe?</strong><br/>
 Yes. All files are scanned and sourced from trusted developers.
 </div>
 <div style='background:#f0f9ff;border-left:3px solid #00aad5;padding:14px 16px;border-radius:0 8px 8px 0;margin:16px 0'>
 <strong>How to install?</strong><br/>
-Enable "Unknown Sources" in Settings → Security → Install → Enjoy!
+Enable &quot;Unknown Sources&quot; in Settings &#8594; Security &#8594; Install &#8594; Enjoy!
 </div>
 <div style='background:#f0f9ff;border-left:3px solid #00aad5;padding:14px 16px;border-radius:0 8px 8px 0;margin:16px 0'>
 <strong>Does it work on Android 14?</strong><br/>
@@ -269,40 +259,38 @@ Most apps support Android 5.0+. Check requirements above.
 </div>
 </div>
 
-<!-- Sidebar Ad -->
 <div class='sidebar-ad'>
 <div class='ad-slot'>
 <div class='ad-label'>Advertisement</div>
-<script>adsterra.push({zone: ZONE_SOCIAL_BAR, type: 'socialbar'});</script>
-<div style='margin-top:16px;height:250px;background:#f5fafb;border:1px dashed #c8dfe3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#7f949a;font-size:13px'>
-Ad Space<br/>(250x250)
+<div style='height:250px;background:#f5fafb;border:1px dashed #c8dfe3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#7f949a;font-size:13px'>
+Ad Space (250x250)
 </div>
 </div>
 </div>
 </div>
 </b:loop>
+</b:if>
+
+<b:if cond='data:blog.pageType == &quot;static_page&quot;'>
+<b:loop values='data:posts' var='post'>
+<div class='post-full'>
+<div class='post-body'>
+<h1 style='color:#1f4e5a;margin-bottom:20px'><data:post.title/></h1>
+<data:post.body/>
+</div>
+</div>
+</b:loop>
+</b:if>
+
 </b:includable>
 </b:widget>
 </b:section>
-</b:if>
-
-<!-- PAGINATION -->
-<b:if cond='data:blog.pageType == "index"'>
-<div class='pagination'>
-<b:if cond='data:newerPageUrl'>
-<a expr:href='data:newerPageUrl'>← Newer</a>
-</b:if>
-<b:if cond='data:olderPageUrl'>
-<a expr:href='data:olderPageUrl'>Older →</a>
-</b:if>
-</div>
-</b:if>
 
 </div>
 
 <!-- FOOTER -->
 <div class='footer-wrap'>
-<p><strong style='color:#fff'><data:blog.title/></strong> — Android Tools &amp; Mods</p>
+<p><strong style='color:#fff'><data:blog.title/></strong> &#8212; Android Tools &amp; Mods</p>
 <p>
 <a href='/p/privacy-policy.html'>Privacy</a>
 <a href='/p/dmca.html'>DMCA</a>
@@ -321,6 +309,12 @@ var ZONE_SOCIAL_BAR = 5678901;
 window.adsterra = window.adsterra || [];
 adsterra.push({zone: ZONE_POPUNDER, type: 'popunder'});
 adsterra.push({zone: ZONE_SOCIAL_BAR, type: 'socialbar'});
+function loadNativeAds(){
+if(document.getElementById('ad-native-home')) adsterra.push({zone: ZONE_NATIVE_HOME, type: 'native', container: 'ad-native-home'});
+if(document.getElementById('ad-native-post1')) adsterra.push({zone: ZONE_NATIVE_POST1, type: 'native', container: 'ad-native-post1'});
+if(document.getElementById('ad-native-post2')) adsterra.push({zone: ZONE_NATIVE_POST2, type: 'native', container: 'ad-native-post2'});
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadNativeAds);}else{loadNativeAds();}
 </script>
 <script async='async' src='https://cdn.adsterra.com/ads.js'/>
 
