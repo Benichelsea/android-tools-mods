@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width, initial-scale=1, maximum-scale=1' name='viewport'/>
+<title><data:blog.pageTitle/></title>
+<b:include data='blog' name='all-head-content'/>
+<b:skin><![CDATA[
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,sans-serif;background:#f0f4f5;color:#1f4e5a;line-height:1.5;font-size:14px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;height:auto;display:block}
+ul{list-style:none}
+
+/* ===== HEADER ===== */
+#header-wrap{background:#fff;border-bottom:1px solid #dce6e8;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:16px}
+.logo{font-size:20px;font-weight:800;color:#1f4e5a;white-space:nowrap}
+.logo span{color:#00aad5}
+.search-bar{flex:1;max-width:400px;position:relative}
+.search-bar input{width:100%;padding:9px 40px 9px 14px;border:1.5px solid #c8dfe3;border-radius:24px;font-size:13px;background:#f5f9fa;outline:none;transition:border .2s}
+.search-bar input:focus{border-color:#00aad5;background:#fff}
+.search-bar button{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:#00aad5;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.search-bar button svg{width:16px;height:16px;color:#fff}
+.header-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:transparent;color:#1f4e5a;transition:background .2s}
+.icon-btn:hover{background:#e8f4f7}
+.icon-btn svg{width:20px;height:20px}
+
+/* ===== NAV SCROLLABLE ===== */
+.nav-scroll-wrap{background:#eaf3f5;border-bottom:1px solid #dce6e8}
+.nav-scroll{max-width:1200px;margin:0 auto;padding:0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;display:flex;gap:0}
+.nav-scroll::-webkit-scrollbar{height:0}
+.nav-item{padding:12px 18px;font-size:12px;font-weight:700;text-transform:uppercase;color:#7f949a;white-space:nowrap;cursor:pointer;border-bottom:2.5px solid transparent;transition:all .2s}
+.nav-item:hover,.nav-item.active{color:#00aad5;border-bottom-color:#00aad5}
+
+/* ===== MAIN CONTAINER ===== */
+.main-wrap{max-width:1200px;margin:0 auto;padding:20px 16px}
+
+/* ===== SECTION TITLE ===== */
+.section-title{font-size:17px;font-weight:800;color:#1f4e5a;margin:28px 0 14px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.3px}
+.section-title::before{content:'';width:4px;height:20px;background:#00aad5;border-radius:2px}
+
+/* ===== APP GRID ===== */
+.app-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:500px){.app-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:768px){.app-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1024px){.app-grid{grid-template-columns:repeat(5,1fr)}}
+
+/* ===== APP CARD ===== */
+.app-card{background:#fff;border-radius:14px;padding:14px;cursor:pointer;transition:box-shadow .2s,border-color .2s;border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;text-align:center}
+.app-card:hover{box-shadow:0 4px 16px rgba(0,170,213,.12);border-color:#00aad5;transform:translateY(-2px)}
+.app-icon{width:64px;height:64px;border-radius:16px;object-fit:cover;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.app-name{font-size:13px;font-weight:700;color:#1f4e5a;line-clamp:2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px;line-height:1.3}
+.app-category{font-size:11px;color:#7f949a;text-transform:uppercase;font-weight:600;letter-spacing:.3px}
+.app-badge{display:inline-block;background:#e0f7fa;color:#00838f;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;margin-top:6px;text-transform:uppercase}
+.app-badge.hot{background:#ffebee;color:#c62828}
+.app-badge.new{background:#e8f5e9;color:#2e7d32}
+
+/* ===== FEATURED BANNER ===== */
+.featured-banner{background:linear-gradient(135deg,#00aad5 0%,#007fa3 100%);border-radius:16px;padding:24px;display:flex;align-items:center;gap:20px;margin-bottom:24px;color:#fff;cursor:pointer;transition:opacity .2s}
+.featured-banner:hover{opacity:.9}
+.featured-banner img{width:80px;height:80px;border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.featured-info h2{font-size:18px;font-weight:800;margin-bottom:4px}
+.featured-info p{font-size:13px;opacity:.85}
+.featured-tag{display:inline-block;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;text-transform:uppercase;margin-top:8px}
+
+/* ===== SINGLE POST PAGE ===== */
+.post-full{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.post-hero{display:flex;gap:20px;padding:24px;border-bottom:1px solid #e8f0f2}
+.post-icon{width:90px;height:90px;border-radius:20px;object-fit:cover;flex-shrink:0}
+.post-meta h1{font-size:20px;font-weight:800;color:#1f4e5a;line-height:1.3;margin-bottom:6px}
+.post-meta .post-author{font-size:12px;color:#7f949a;margin-bottom:8px}
+.post-stats{display:flex;gap:16px;margin-top:10px}
+.stat-item{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stat-val{font-size:15px;font-weight:700;color:#1f4e5a}
+.stat-label{font-size:10px;color:#7f949a;text-transform:uppercase}
+.post-body{padding:24px;font-size:14px;line-height:1.8;color:#374151}
+.post-body h2{font-size:16px;font-weight:700;color:#1f4e5a;margin:24px 0 12px}
+.post-body h3{font-size:14px;font-weight:700;color:#1f4e5a;margin:20px 0 10px}
+.post-body p{margin-bottom:14px}
+.post-body ul,.post-body ol{margin:12px 0 12px 20px}
+.post-body li{margin-bottom:6px}
+.post-body strong{color:#1f4e5a}
+
+/* ===== AD SLOTS ===== */
+.ad-slot{background:#f5fafb;border:1px dashed #c8dfe3;border-radius:12px;padding:16px;margin:20px 0;text-align:center}
+.ad-label{font-size:10px;color:#7f949a;text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:8px}
+
+/* ===== DOWNLOAD BUTTON ===== */
+.download-section{display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px;background:linear-gradient(135deg,#e0f7fa,#b2ebf2);border-radius:14px;margin:24px 0;text-align:center}
+.btn-download{background:#4caf50;color:#fff;padding:16px 48px;border-radius:12px;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 4px 14px rgba(76,175,80,.3);transition:all .2s;border:none;cursor:pointer}
+.btn-download:hover{background:#388e3c;transform:translateY(-2px);box-shadow:0 6px 20px rgba(76,175,80,.4)}
+.download-note{font-size:12px;color:#7f949a}
+
+/* ===== SIDEBAR ADS (Desktop) ===== */
+.layout-split{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.layout-split{grid-template-columns:1fr 280px}}
+.sidebar-ad{position:sticky;top:80px}
+
+/* ===== PAGINATION ===== */
+.pagination{display:flex;justify-content:center;gap:8px;margin-top:30px}
+.pagination a,.pagination span{padding:10px 16px;border-radius:8px;font-size:13px;font-weight:600}
+.pagination a{background:#fff;color:#1f4e5a;border:1px solid #dce6e8}
+.pagination a:hover{background:#00aad5;color:#fff;border-color:#00aad5}
+.pagination .current{background:#00aad5;color:#fff}
+
+/* ===== FOOTER ===== */
+.footer-wrap{background:#1a3a42;color:#a0c4cc;margin-top:40px;padding:30px 16px;text-align:center}
+.footer-wrap a{color:#00aad5;margin:0 12px;font-size:13px}
+.footer-wrap p{margin-top:12px;font-size:12px;color:#6a9ba8}
+
+/* ===== UTILS ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+]]></b:skin>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id='header-wrap'>
+<div class='header-inner'>
+<a class='logo' expr:href='data:blog.homepageUrl'><data:blog.title/><span>MODS</span></a>
+<div class='search-bar'>
+<form expr:action='data:blog.searchUrl' method='get'>
+<input name='q' placeholder='Search apps and mods...' type='text'/>
+<button type='submit'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg></button>
+</form>
+</div>
+<div class='header-actions'>
+<button aria-label='Menu' class='icon-btn' onclick='document.getElementById("nav-main").classList.toggle("open")'>
+<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 12h18M3 6h18M3 18h18"/></svg>
+</button>
+</div>
+</div>
+</div>
+
+<!-- NAV SCROLLABLE -->
+<div class='nav-scroll-wrap'>
+<div class='nav-scroll' id='nav-main'>
+<a class='nav-item active' expr:href='data:blog.homepageUrl'>All Apps</a>
+<a class='nav-item' href='/search/label/Popular'>Popular</a>
+<a class='nav-item' href='/search/label/New'>New</a>
+<a class='nav-item' href='/search/label/Mods'>Mods</a>
+<a class='nav-item' href='/search/label/Tutorials'>Tutorials</a>
+<a class='nav-item' href='/search/label/Tools'>Tools</a>
+<a class='nav-item' href='/search/label/Games'>Games</a>
+<a class='nav-item' href='/search/label/Privacy'>Privacy</a>
+</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class='main-wrap'>
+
+<!-- HOMEPAGE GRID VIEW -->
+<b:if cond='data:blog.pageType == "index"'>
+
+<!-- Featured Banner -->
+<div class='featured-banner'>
+<img alt='Featured' src='https://play-lh.googleusercontent.com/w0s3u7A76ZzHkCk3t_qlujBmmbABj3pFgGvdWQ8EJ1y6xZ0V7J1KlJ8g1J1KlJ8=s180'/>
+<div class='featured-info'>
+<h2>🔥 Top Picks This Week</h2>
+<p>Hand-picked Android mods and tools updated daily</p>
+<span class='featured-tag'>Updated Today</span>
+</div>
+</div>
+
+<!-- Section Title -->
+<h2 class='section-title'>Latest Apps &amp; Mods</h2>
+
+<!-- App Grid -->
+<div class='app-grid'>
+<b:section id='homepage-posts' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+<b:includable id='main' var='top'>
+<b:loop values='data:posts' var='post'>
+<article class='app-card'>
+<a expr:href='data:post.url'>
+<b:if cond='data:post.firstImageUrl'>
+<img class='app-icon' expr:alt='data:post.title' expr:src='data:post.firstImageUrl'/>
+<b:else/>
+<div class='app-icon' style='background:linear-gradient(135deg,#00aad5,#007fa3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px'>
+<svg width='32' height='32' viewBox='0 0 24 24' fill='currentColor'><path d='M17,1.01L7,1C5.9,1 5,1.9 5,3v18c0,1.1 0.9,2 2,2h10c1.1,0 2,-0.9 2,-2V3C19,1.9 18.1,1.01 17,1.01z M17,19H7V5h10V19z'/></svg>
+</div>
+</b:if>
+<div class='app-name'><data:post.title/></div>
+<div class='app-category'>
+<b:if cond='data:post.labels'>
+<b:loop values='data:post.labels' var='label'><data:label.name/><b:if cond='data:label.isLast != "true"'>,</b:if></b:loop>
+<b:else/>App
+</b:if>
+</div>
+</a>
+</article>
+</b:loop>
+</b:includable>
+</b:widget>
+</b:section>
+</div>
+
+<!-- Homepage Ad -->
+<div class='ad-slot'>
+<div class='ad-label'>Advertisement</div>
+<script>adsterra.push({zone: ZONE_NATIVE_HOME, type: 'native'});</script>
+</div>
+
+</b:if>
+
+<!-- SINGLE POST VIEW -->
+<b:if cond='data:blog.pageType == "item"'>
+<b:section id='single-post' showaddelement='no'>
+<b:widget id='Blog2' locked='true' title='Blog Posts' type='Blog' version='2'>
+<b:includable id='main' var='top'>
+<b:loop values='data:posts' var='post'>
+<div class='layout-split'>
+<div class='post-full'>
+<div class='post-hero'>
+<b:if cond='data:post.firstImageUrl'>
+<img class='post-icon' expr:alt='data:post.title' expr:src='data:post.firstImageUrl'/>
+</b:if>
+<div class='post-meta'>
+<h1><data:post.title/></h1>
+<div class='post-author'>Published <data:post.timestamp/></div>
+<b:if cond='data:post.labels'>
+<div class='post-stats'>
+<b:loop values='data:post.labels' var='label'>
+<span class='app-badge'><data:label.name/></span>
+</b:loop>
+</div>
+</b:if>
+</div>
+</div>
+<div class='post-body'>
+<data:post.body/>
+
+<!-- Ad after content -->
+<div class='ad-slot'>
+<div class='ad-label'>Sponsored</div>
+<script>adsterra.push({zone: ZONE_NATIVE_POST1, type: 'native'});</script>
+</div>
+
+<!-- Download Box -->
+<div class='download-section'>
+<button class='btn-download' onclick='window.open("","_blank")'>⬇ Download APK</button>
+<div class='download-note'>Free • No password • VirusTotal scanned • Direct link</div>
+</div>
+
+<!-- Ad before comments -->
+<div class='ad-slot'>
+<div class='ad-label'>Sponsored</div>
+<script>adsterra.push({zone: ZONE_NATIVE_POST2, type: 'native'});</script>
+</div>
+
+<!-- FAQ -->
+<h2>❓ Frequently Asked Questions</h2>
+<div style='background:#f0f9ff;border-left:3px solid #00aad5;padding:14px 16px;border-radius:0 8px 8px 0;margin:16px 0'>
+<strong>Is this APK safe?</strong><br/>
+Yes. All files are scanned and sourced from trusted developers.
+</div>
+<div style='background:#f0f9ff;border-left:3px solid #00aad5;padding:14px 16px;border-radius:0 8px 8px 0;margin:16px 0'>
+<strong>How to install?</strong><br/>
+Enable "Unknown Sources" in Settings → Security → Install → Enjoy!
+</div>
+<div style='background:#f0f9ff;border-left:3px solid #00aad5;padding:14px 16px;border-radius:0 8px 8px 0;margin:16px 0'>
+<strong>Does it work on Android 14?</strong><br/>
+Most apps support Android 5.0+. Check requirements above.
+</div>
+</div>
+</div>
+
+<!-- Sidebar Ad -->
+<div class='sidebar-ad'>
+<div class='ad-slot'>
+<div class='ad-label'>Advertisement</div>
+<script>adsterra.push({zone: ZONE_SOCIAL_BAR, type: 'socialbar'});</script>
+<div style='margin-top:16px;height:250px;background:#f5fafb;border:1px dashed #c8dfe3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#7f949a;font-size:13px'>
+Ad Space<br/>(250x250)
+</div>
+</div>
+</div>
+</div>
+</b:loop>
+</b:includable>
+</b:widget>
+</b:section>
+</b:if>
+
+<!-- PAGINATION -->
+<b:if cond='data:blog.pageType == "index"'>
+<div class='pagination'>
+<b:if cond='data:newerPageUrl'>
+<a expr:href='data:newerPageUrl'>← Newer</a>
+</b:if>
+<b:if cond='data:olderPageUrl'>
+<a expr:href='data:olderPageUrl'>Older →</a>
+</b:if>
+</div>
+</b:if>
+
+</div>
+
+<!-- FOOTER -->
+<div class='footer-wrap'>
+<p><strong style='color:#fff'><data:blog.title/></strong> — Android Tools &amp; Mods</p>
+<p>
+<a href='/p/privacy-policy.html'>Privacy</a>
+<a href='/p/dmca.html'>DMCA</a>
+<a href='/p/contact.html'>Contact</a>
+</p>
+<p>&#169; <script>document.write(new Date().getFullYear())</script> <data:blog.title/>. All rights reserved.</p>
+</div>
+
+<!-- ADSTERRA SCRIPTS -->
+<script>
+var ZONE_POPUNDER = 1234567;
+var ZONE_NATIVE_HOME = 2345678;
+var ZONE_NATIVE_POST1 = 3456789;
+var ZONE_NATIVE_POST2 = 4567890;
+var ZONE_SOCIAL_BAR = 5678901;
+window.adsterra = window.adsterra || [];
+adsterra.push({zone: ZONE_POPUNDER, type: 'popunder'});
+adsterra.push({zone: ZONE_SOCIAL_BAR, type: 'socialbar'});
+</script>
+<script async='async' src='https://cdn.adsterra.com/ads.js'/>
+
+</body>
+</html>
