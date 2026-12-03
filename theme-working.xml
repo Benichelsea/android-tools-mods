@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title><data:blog.pageTitle/></title>
+<b:include data='blog' name='all-head-content'/>
+<b:skin><![CDATA[
+/* Minimal Blog Theme */
+body { font-family: Arial, sans-serif; margin: 0; padding: 20px; line-height: 1.6; }
+a { color: #2563eb; }
+h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+.post { margin-bottom: 40px; padding: 20px; background: #f9f9f9; border-radius: 8px; }
+.post h2 { margin-top: 0; }
+footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; }
+]]></b:skin>
+</head>
+<body>
+<h1><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></h1>
+<b:section id='main' showaddelement='yes'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'>
+<b:includable id='main' var='top'>
+<b:loop values='data:posts' var='post'>
+<div class='post'>
+<h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+<div><data:post.body/></div>
+</div>
+</b:loop>
+</b:includable>
+</b:widget>
+</b:section>
+<footer>&#169; <data:blog.title/></footer>
+</body>
+</html>
